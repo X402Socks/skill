@@ -38,18 +38,26 @@ raw private key into chat or argv. If no usable signer exists, use the
 
 ## Transport
 
-Use SOCKS5 on `1080` when available, then CONNECT + TLS on `3129`, then
-plaintext HTTP CONNECT on `3128` only as a last resort. Listener availability is
-exit-dependent. Target TLS verification stays on. Plaintext CONNECT exposes the
-CONNECT target and credentials on the client-to-exit hop, so prefer a fresh
+The service supports SOCKS5 on `1080` and HTTP CONNECT on `3129` (TLS) or `3128`
+(plaintext); it does not silently downgrade. TLS CONNECT is strongly advised.
+Plaintext CONNECT is supported at the operator's own risk because it exposes the
+CONNECT target and credentials on the client-to-exit hop. Listener availability
+is exit-dependent. Keep target TLS verification on; do not disable proxy
+certificate verification without explicit operator acceptance. Prefer a fresh
 token for the next agent or job. Never fall back to a direct target request.
 
 ## Safety boundaries
 
 - **Spending:** real money is spent only after explicit operator consent for the
-  exact job, package, request URL, signer, price, entitlements, and terms.
+  exact job, package, request URL, signer, exact `payTo` recipient from the
+  current challenge (never unknown), network, asset, exact atomic amount,
+  entitlements, and terms.
 - **Terms:** require exactly one live 402 `accepts[]` option matching the
-  approved terms. Ambiguity stops the purchase.
+  approved terms, enforced by a single-use client approval bound to those terms.
+  Ambiguity stops the purchase.
+- **Server errors:** treat any `5xx` as a server-side error, not success or proof
+  of settlement. After checking token status and a trusted payment record, the
+  operator may retry, attempt recovery, or report the error with the request ID.
 - **Credentials:** tokens stay in a mode `0600` file or signer-owned store, out
   of chat, argv, URLs, logs, and browser storage.
 - **Target authorization:** exact host/port allowlist for all proxy traffic,
