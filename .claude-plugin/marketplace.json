@@ -8,8 +8,8 @@
     {
       "name": "x402socks",
       "source": "./",
-      "description": "Agent-first paid proxy egress packages: reusable package-bound tokens from x402 or manual checkout; native SOCKS5 and CONNECT TLS, plaintext CONNECT only as a last resort.",
-      "version": "1.4.1"
+      "description": "Instructions-only agent skill for paid x402socks proxy egress: discover packages, acquire a reusable token through x402 or manual checkout, and route authorized traffic through SOCKS5 or CONNECT. Ships no scripts or tools.",
+      "version": "2.0.0"
     }
   ]
 }
