@@ -1,7 +1,7 @@
 {
   "name": "x402socks",
   "description": "Instructions-only agent skill for paid x402socks proxy egress: discover packages, acquire a reusable token through x402 or manual checkout, and route authorized traffic through SOCKS5 or CONNECT. Ships no scripts or tools.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": {
     "name": "x402socks"
   },

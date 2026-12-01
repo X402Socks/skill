@@ -4,7 +4,7 @@ description: Use when an agent needs a different source IP, rotating or geo-spec
 license: MIT
 metadata:
   author: x402socks
-  version: 2.0.0
+  version: 2.0.1
   homepage: https://x402socks.com
 ---
 
