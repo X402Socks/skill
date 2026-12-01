@@ -49,12 +49,13 @@ token for the next agent or job. Never fall back to a direct target request.
 ## Safety boundaries
 
 - **Spending:** real money is spent only after explicit operator consent for the
-  exact job, package, request URL, signer, exact `payTo` recipient from the
-  current challenge (never unknown), network, asset, exact atomic amount,
-  entitlements, and terms.
-- **Terms:** require exactly one live 402 `accepts[]` option matching the
-  approved terms, enforced by a single-use client approval bound to those terms.
-  Ambiguity stops the purchase.
+  exact job, package, request URL, signer, exact `payTo`, network, asset, atomic
+  amount, entitlements, and terms. The expected recipient comes from an
+  operator-maintained allowlist independent of the challenge; challenge and
+  allowlist must match byte-for-byte.
+- **Terms:** automated signing requires an external single-use approval verifier
+  bound to those independently verified terms. No verifier, ambiguity, or
+  mismatch stops the purchase and leaves checkout to the operator.
 - **Server errors:** treat any `5xx` as a server-side error, not success or proof
   of settlement. After checking token status and a trusted payment record, the
   operator may retry, attempt recovery, or report the error with the request ID.
