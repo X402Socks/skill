@@ -1,0 +1,20 @@
+{
+  "name": "x402socks-agent-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Field-test workspace for the x402socks agent skill",
+  "scripts": {
+    "preflight": "./scripts/preflight.sh",
+    "wallet": "node scripts/wallet.mjs",
+    "quote": "node scripts/purchase.mjs",
+    "verify": "./scripts/verify-payment.sh",
+    "probe": "./scripts/probe.sh",
+    "report": "python3 scripts/report.py"
+  },
+  "dependencies": {
+    "@x402/evm": "^2.29.0",
+    "@x402/fetch": "^2.29.0",
+    "viem": "^2.21.0"
+  }
+}
